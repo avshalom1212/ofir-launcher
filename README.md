@@ -4,6 +4,12 @@ A Windows launcher for Roblox. Change the font and cursor, switch accounts, and 
 
 ![The Shader tab, with the effect compared side by side](docs/shader.png)
 
+## Download
+
+Get [Ofir-Launcher.exe](https://github.com/avshalom1212/ofir-launcher/releases/latest/download/Ofir-Launcher.exe) and open it. It needs Windows 11 and nothing else.
+
+Windows may warn about an unknown publisher because the app isn't signed. GitHub builds each download from the code here, and every [release](https://github.com/avshalom1212/ofir-launcher/releases) lists a SHA-256 checksum.
+
 ## What it does
 
 - **Font:** use any installed `.ttf` or `.otf` font, or pick a file.
