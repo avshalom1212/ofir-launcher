@@ -1,0 +1,15 @@
+<Window x:Class="OfirLauncher.StartingWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ofir Launcher" Width="400" Height="112" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Snow}" FontFamily="Segoe UI" FontSize="14">
+  <Grid ClipToBounds="True">
+    <StackPanel Margin="24,20">
+      <TextBlock Text="Starting Roblox" Style="{StaticResource Section}"/>
+      <TextBlock x:Name="Message" Text="Putting your font and cursor in place." Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+    </StackPanel>
+    <Border x:Name="Bar" Height="5" Width="130" Background="{StaticResource Barn}" VerticalAlignment="Bottom" HorizontalAlignment="Left">
+      <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+      <Border.Triggers><EventTrigger RoutedEvent="Loaded"><BeginStoryboard><Storyboard RepeatBehavior="Forever">
+        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)" From="-130" To="400" Duration="0:0:1.3"/></Storyboard></BeginStoryboard></EventTrigger></Border.Triggers>
+    </Border>
+  </Grid>
+</Window>

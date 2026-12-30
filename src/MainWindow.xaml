@@ -1,0 +1,110 @@
+<Window x:Class="OfirLauncher.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:OfirLauncher" Title="Ofir Launcher" Width="1100" Height="700" MinWidth="900" MinHeight="620"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" Icon="Assets/app.ico" Background="#8FB2CB" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="36" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+  <Window.Resources>
+    <Style x:Key="Page" TargetType="Grid"><Setter Property="Visibility" Value="Collapsed"/></Style>
+    <Style x:Key="Head" TargetType="TextBlock" BasedOn="{StaticResource Section}"><Setter Property="FontSize" Value="30"/><Setter Property="FontWeight" Value="Bold"/></Style>
+    <Style x:Key="Label" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  </Window.Resources>
+  <Grid x:Name="Root">
+    <local:ValleyView x:Name="Valley"/>
+
+    <!-- Before and after handle, only on the Shader tab -->
+    <Canvas x:Name="Compare" Visibility="Collapsed">
+      <Border x:Name="BeforeTag" Background="#A6102838" CornerRadius="4" Padding="10,5" Canvas.Top="52"><TextBlock Text="Before" Foreground="White" FontFamily="{StaticResource Sign}"/></Border>
+      <Border x:Name="AfterTag" Background="#A6102838" CornerRadius="4" Padding="10,5" Canvas.Top="52"><TextBlock Text="After" Foreground="White" FontFamily="{StaticResource Sign}"/></Border>
+      <Thumb x:Name="Handle" Width="28" Cursor="SizeWE" DragDelta="OnHandle" KeyDown="OnHandleKey" Focusable="True" FocusVisualStyle="{x:Null}" AutomationProperties.Name="Compare before and after">
+        <Thumb.Template><ControlTemplate TargetType="Thumb"><Grid Background="Transparent">
+          <Border Width="3" Background="White"/>
+          <Border x:Name="Knob" Width="22" Height="46" CornerRadius="4" Background="White" VerticalAlignment="Center"><StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14"><Border Width="2" Background="#17303F" Margin="0,0,4,0"/><Border Width="2" Background="#17303F"/></StackPanel></Border>
+        </Grid><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Knob" Property="Background" Value="{StaticResource Lamp}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template>
+      </Thumb>
+    </Canvas>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <Button Style="{StaticResource Caption}" Foreground="#17303F" Content="&#xE921;" Click="OnMinimize" AutomationProperties.Name="Minimize"/>
+      <Button x:Name="MaximizeButton" Style="{StaticResource Caption}" Foreground="#17303F" Content="&#xE922;" Click="OnMaximize" AutomationProperties.Name="Maximize"/>
+      <Button Style="{StaticResource Caption}" Foreground="#17303F" Tag="#E06A5C" Content="&#xE8BB;" Click="OnQuit" AutomationProperties.Name="Close"/>
+    </StackPanel>
+
+    <Border x:Name="Panel" Width="450" HorizontalAlignment="Left" Background="{StaticResource Snow}" Cursor="Arrow">
+      <DockPanel Margin="32,0,32,18">
+        <TextBlock DockPanel.Dock="Top" Text="Ofir Launcher" FontFamily="{StaticResource Sign}" FontSize="14" Margin="0,11,0,14"/>
+        <Grid DockPanel.Dock="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+          <Border Height="1" Background="{StaticResource Line}" VerticalAlignment="Bottom"/>
+          <StackPanel x:Name="Tabs" Orientation="Horizontal">
+            <RadioButton Style="{StaticResource Tab}" Content="Play" Checked="OnTab" Tag="PlayPage"/>
+            <RadioButton Style="{StaticResource Tab}" Content="Accounts" Checked="OnTab" Tag="AccountsPage"/>
+            <RadioButton Style="{StaticResource Tab}" Content="Font" Checked="OnTab" Tag="FontPage"/>
+            <RadioButton Style="{StaticResource Tab}" Content="Cursor" Checked="OnTab" Tag="CursorPage"/>
+            <RadioButton Style="{StaticResource Tab}" Content="Shader" Checked="OnTab" Tag="ShaderPage"/>
+          </StackPanel>
+          <Border x:Name="Underline" Height="4" Width="1" Background="{StaticResource Barn}" HorizontalAlignment="Left" VerticalAlignment="Bottom" RenderTransformOrigin="0,0">
+            <Border.RenderTransform><TransformGroup><ScaleTransform x:Name="UnderlineWidth" ScaleX="0"/><TranslateTransform x:Name="UnderlineX"/></TransformGroup></Border.RenderTransform>
+          </Border>
+        </Grid>
+        <TextBlock DockPanel.Dock="Bottom" x:Name="Footer" Style="{StaticResource Quiet}" FontSize="12" Margin="0,12,0,0"/>
+        <TextBlock DockPanel.Dock="Bottom" x:Name="Notice" Foreground="{StaticResource Barn}" FontWeight="SemiBold" Margin="0,12,0,0" Visibility="Collapsed"/>
+
+        <Grid Margin="0,24,0,0">
+          <Grid x:Name="PlayPage" Style="{StaticResource Page}"><StackPanel>
+            <TextBlock x:Name="PlayTitle" Style="{StaticResource Head}"/>
+            <TextBlock x:Name="PlayText" Style="{StaticResource Quiet}" Margin="0,6,0,18" LineHeight="21"/>
+            <Button x:Name="PlayButton" Style="{StaticResource Primary}" Content="Play" FontSize="24" FontWeight="SemiBold" Height="68" Click="OnPlay"/>
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="0,22,0,12"><DockPanel><Button DockPanel.Dock="Right" Content="Change" Click="OnGoTo" CommandParameter="FontPage" AutomationProperties.Name="Change font"/><TextBlock Text="Font" Style="{StaticResource Label}" Width="72"/><TextBlock x:Name="PlayFont" FontSize="16" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></DockPanel></Border>
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="0,12"><DockPanel><Button DockPanel.Dock="Right" Content="Change" Click="OnGoTo" CommandParameter="CursorPage" AutomationProperties.Name="Change cursor"/><TextBlock Text="Cursor" Style="{StaticResource Label}" Width="72"/><Image x:Name="PlayCursor" Width="28" Height="28" Margin="0,0,10,0"/><TextBlock x:Name="PlayCursorName" FontSize="16" VerticalAlignment="Center"/></DockPanel></Border>
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="0,12"><DockPanel><Button DockPanel.Dock="Right" Content="Change" Click="OnGoTo" CommandParameter="ShaderPage" AutomationProperties.Name="Change shader"/><TextBlock Text="Shader" Style="{StaticResource Label}" Width="72"/><TextBlock x:Name="PlayShader" FontSize="16" VerticalAlignment="Center"/></DockPanel></Border>
+            <CheckBox x:Name="AllSwitch" Style="{StaticResource PanelSwitch}" Margin="0,20,0,0" Click="OnOptions"><StackPanel><TextBlock Text="Use it for every game" Style="{StaticResource Label}"/><TextBlock Text="Pressing Play on roblox.com goes through this launcher." Style="{StaticResource Quiet}" FontSize="13"/></StackPanel></CheckBox>
+            <CheckBox x:Name="SeveralSwitch" Style="{StaticResource PanelSwitch}" Margin="0,16,0,0" Click="OnOptions"><StackPanel><TextBlock Text="Allow several clients" Style="{StaticResource Label}"/><TextBlock x:Name="SeveralText" Style="{StaticResource Quiet}" FontSize="13"/></StackPanel></CheckBox>
+          </StackPanel></Grid>
+
+          <Grid x:Name="AccountsPage" Style="{StaticResource Page}"><DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Switch account" Style="{StaticResource Head}"/>
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Quiet}" Margin="0,6,0,16" LineHeight="21" Text="Each account has a browser of its own. Sign in there once, then press Play on any game to join as that account."/>
+            <DockPanel DockPanel.Dock="Top"><Button DockPanel.Dock="Right" Content="Add account" Margin="10,0,0,0" Click="OnAddAccount"/><TextBox x:Name="AccountName" Tag="Name it, like Main or Alt" MaxLength="24" KeyDown="OnAccountKey" AutomationProperties.Name="New account name"/></DockPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,8,0,0"><ItemsControl x:Name="AccountList" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+              <Border Style="{StaticResource Row}"><DockPanel>
+                <Button DockPanel.Dock="Right" Content="Remove" Margin="8,0,0,0" Click="OnRemoveAccount"/>
+                <Button DockPanel.Dock="Right" Content="Open browser" Style="{StaticResource Primary}" Click="OnOpenAccount"/>
+                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+              </DockPanel></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer>
+          </DockPanel></Grid>
+
+          <Grid x:Name="FontPage" Style="{StaticResource Page}"><DockPanel>
+            <Border DockPanel.Dock="Top" Height="104"><Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><StackPanel>
+              <TextBlock x:Name="FontSample" Text="Tower of Snow 123" FontSize="42" TextWrapping="NoWrap"/><TextBlock x:Name="FontSampleBold" Text="Press E to open the door" FontSize="24" FontWeight="Bold" TextWrapping="NoWrap"/></StackPanel></Viewbox></Border>
+            <DockPanel DockPanel.Dock="Top" Margin="0,12,0,0"><Button DockPanel.Dock="Right" Content="Pick a file" Margin="10,0,0,0" Click="OnPickFont"/><TextBox x:Name="FontSearch" Tag="Search your fonts" TextChanged="OnFontSearch" AutomationProperties.Name="Search fonts"/></DockPanel>
+            <Button DockPanel.Dock="Bottom" Content="Use Roblox's own font" HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnDefaultFont"/>
+            <Grid Margin="0,10,0,0"><TextBlock x:Name="FontEmpty" Style="{StaticResource Quiet}" Margin="0,8"/>
+              <ListBox x:Name="FontList" Background="Transparent" BorderThickness="0" Padding="0" SelectionChanged="OnFontPicked" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling" AutomationProperties.Name="Installed fonts">
+                <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" FontFamily="{Binding Name}" FontSize="17" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></DataTemplate></ListBox.ItemTemplate></ListBox></Grid>
+          </DockPanel></Grid>
+
+          <Grid x:Name="CursorPage" Style="{StaticResource Page}"><StackPanel>
+            <TextBlock x:Name="CursorTitle" Style="{StaticResource Head}"/>
+            <TextBlock x:Name="CursorText" Style="{StaticResource Quiet}" Margin="0,6,0,16" LineHeight="21"/>
+            <Border Background="{StaticResource Shade}" CornerRadius="4" Height="250"><Grid x:Name="CursorBoard" Width="220" Height="220" Background="Transparent" Cursor="Cross" MouseLeftButtonDown="OnHotSpot">
+              <Image x:Name="CursorPicture" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Canvas IsHitTestVisible="False"><Grid x:Name="HotMark" Width="26" Height="26"><Ellipse Stroke="White" StrokeThickness="5"/><Ellipse Stroke="{StaticResource Barn}" StrokeThickness="2.5" Margin="1"/><Ellipse Width="4" Height="4" Fill="{StaticResource Barn}"/></Grid></Canvas></Grid></Border>
+            <DockPanel x:Name="CursorSizeRow" Margin="0,14,0,0"><TextBlock Text="Size" Style="{StaticResource Label}" Width="60"/><TextBlock x:Name="CursorSizeText" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Width="50" TextAlignment="Right" VerticalAlignment="Center"/><Slider x:Name="CursorSize" Minimum="16" Maximum="32" SmallChange="1" LargeChange="4" ValueChanged="OnCursorSize" AutomationProperties.Name="Cursor size"/></DockPanel>
+            <WrapPanel Margin="0,18,0,0"><Button Content="Pick a picture" Style="{StaticResource Primary}" Margin="0,0,10,10" Click="OnPickCursor"/><Button Content="Lollipop" Margin="0,0,10,10" Click="OnLollipop"/><Button Content="Roblox's own" Margin="0,0,0,10" Click="OnDefaultCursor"/></WrapPanel>
+          </StackPanel></Grid>
+
+          <Grid x:Name="ShaderPage" Style="{StaticResource Page}"><StackPanel>
+            <CheckBox x:Name="ShaderSwitch" Style="{StaticResource PanelSwitch}" Click="OnShaderSwitch"><StackPanel><TextBlock Text="Realism shader" Style="{StaticResource Head}" FontSize="26"/><TextBlock x:Name="ShaderText" Style="{StaticResource Quiet}" FontSize="13"/></StackPanel></CheckBox>
+            <WrapPanel x:Name="Looks" Margin="0,16,0,8"/>
+            <StackPanel x:Name="Sliders"/>
+            <CheckBox x:Name="DetailSwitch" Style="{StaticResource PanelSwitch}" Margin="0,14,0,0" Click="OnOptions"><StackPanel><TextBlock Text="Highest Roblox detail" Style="{StaticResource Label}"/><TextBlock Text="Sharper textures and full graphics. Needs a stronger PC." Style="{StaticResource Quiet}" FontSize="13"/></StackPanel></CheckBox>
+          </StackPanel></Grid>
+        </Grid>
+      </DockPanel>
+    </Border>
+
+    <Grid x:Name="AskLayer" Visibility="Collapsed" Background="#8C102838" KeyboardNavigation.TabNavigation="Cycle" WindowChrome.IsHitTestVisibleInChrome="True">
+      <Border Background="{StaticResource Snow}" VerticalAlignment="Bottom" Padding="32,26,32,28"><Border.RenderTransform><TranslateTransform x:Name="AskShift"/></Border.RenderTransform>
+        <DockPanel><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="40,0,0,0"><Button x:Name="AskNo" Content="Cancel" Click="OnAskNo" IsCancel="True"/><Button x:Name="AskYes" Style="{StaticResource Primary}" Margin="10,0,0,0" Click="OnAskYes"/></StackPanel>
+          <StackPanel><TextBlock x:Name="AskTitle" Style="{StaticResource Section}"/><TextBlock x:Name="AskText" Style="{StaticResource Quiet}" Margin="0,6,0,0"/></StackPanel></DockPanel></Border>
+    </Grid>
+  </Grid>
+</Window>
