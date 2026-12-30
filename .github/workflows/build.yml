@@ -3,7 +3,6 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
 
 permissions:
@@ -29,33 +28,7 @@ jobs:
         run: dotnet test tests --filter "FullyQualifiedName~SmallTests|FullyQualifiedName~LookTests"
       - name: Build the app
         run: dotnet publish src -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o app
-      - name: Name the download
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory release | Out-Null
-          Move-Item "app/Ofir Launcher.exe" "release/Ofir-Launcher.exe"
-          $hash = (Get-FileHash "release/Ofir-Launcher.exe" -Algorithm SHA256).Hash.ToLower()
-          "$hash  Ofir-Launcher.exe" | Set-Content release/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Ofir-Launcher
-          path: release/
-
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: Ofir-Launcher
-          path: release
-      - name: Publish the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          printf '%s\n' "Download **Ofir-Launcher.exe** and open it. Nothing else needs installing." "" "Windows may warn about an unknown publisher because the app isn't signed. GitHub built this file from the code at this tag, and SHA256SUMS.txt lets you check your copy." "" "Not made or approved by Roblox. Use it at your own risk." > notes.md
-          gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Ofir Launcher ${TAG#v}" --notes-file notes.md
+          path: app/

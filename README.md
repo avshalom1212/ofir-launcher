@@ -8,7 +8,7 @@ A Windows launcher for Roblox. Change the font and cursor, switch accounts, and 
 
 Get [Ofir-Launcher.exe](https://github.com/avshalom1212/ofir-launcher/releases/latest/download/Ofir-Launcher.exe) and open it. It needs Windows 11 and nothing else.
 
-Windows may warn about an unknown publisher because the app isn't signed. GitHub builds each download from the code here, and every [release](https://github.com/avshalom1212/ofir-launcher/releases) lists a SHA-256 checksum.
+Windows may warn about an unknown publisher because the app isn't signed. You can also build it yourself with the steps below.
 
 ## What it does
 
